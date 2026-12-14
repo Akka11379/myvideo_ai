@@ -3,75 +3,124 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyVideo AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyVideo AI Studio</title>
 <style>
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:#0b0b12;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:25px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090911;color:white;
+ font-family:Arial,sans-serif;padding:20px;
 }
-.container {
-  max-width:650px;
-  margin:60px auto;
+main{max-width:650px;margin:25px auto}
+header{display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#a78bfa}
+.tag{color:#a78bfa;font-size:12px}
+h1{font-size:34px;margin-bottom:8px}
+p{color:#999;line-height:1.5}
+.panel{
+ background:#171722;border:1px solid #303044;
+ padding:20px;border-radius:18px;margin-top:20px
 }
-h1 {font-size:36px}
-h1 span {color:#9c73ff}
-p {color:#aaa;line-height:1.6}
-.panel {
-  background:#171722;
-  border:1px solid #303044;
-  padding:22px;
-  border-radius:18px;
+label{display:block;margin:18px 0 9px;color:#ccc}
+textarea,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#0c0c16;color:white;
+ border:1px solid #39394c;font-size:15px
 }
-textarea {
-  width:100%;
-  height:130px;
-  padding:15px;
-  background:#0e0e18;
-  color:white;
-  border:1px solid #444;
-  border-radius:10px;
-  resize:vertical;
+textarea{height:120px;resize:vertical}
+button{
+ width:100%;padding:16px;margin-top:20px;
+ border:0;border-radius:11px;
+ background:linear-gradient(100deg,#7047df,#a477ff);
+ color:white;font-size:16px;font-weight:bold
 }
-button {
-  width:100%;
-  padding:15px;
-  margin-top:15px;
-  background:#8155ee;
-  color:white;
-  border:0;
-  border-radius:10px;
-  font-size:16px;
+#result{
+ display:none;margin-top:20px;padding:16px;
+ background:#222033;border-radius:12px;
+ line-height:1.6;overflow-wrap:anywhere
 }
-#status {margin-top:18px;color:#c5aaff}
+footer{text-align:center;color:#666;
+ font-size:12px;margin-top:35px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>MyVideo <span>AI</span></h1>
-  <p>Твоя творческая студия искусственного интеллекта.</p>
-  <div class="panel">
-    <h2>Создать видео</h2>
-    <textarea id="prompt"
-      placeholder="Опиши идею своего видео..."></textarea>
-    <button onclick="generate()">Создать проект</button>
-    <div id="status"></div>
-  </div>
-</div>
+<main>
+<header>
+ <div class="logo">MyVideo <span>AI</span></div>
+ <div class="tag">CREATIVE STUDIO</div>
+</header>
+
+<h1>Создай своё видео</h1>
+<p>Опиши идею — подготовь проект для генерации видео.</p>
+
+<section class="panel">
+ <h2>Новый проект</h2>
+
+ <label>Описание видео</label>
+ <textarea id="prompt"
+ placeholder="Например: красивый футуристический город, летающие автомобили, кинематографичная камера..."></textarea>
+
+ <label>Стиль видео</label>
+ <select id="style">
+  <option>Кинематографичный</option>
+  <option>Мультфильм</option>
+  <option>Анимация 3D</option>
+  <option>Реалистичный</option>
+  <option>Фантастика</option>
+ </select>
+
+ <label>Продолжительность</label>
+ <select id="duration">
+  <option value="5">5 секунд</option>
+  <option value="10">10 секунд</option>
+  <option value="15">15 секунд</option>
+  <option value="30">30 секунд</option>
+ </select>
+
+ <label>Формат</label>
+ <select id="format">
+  <option>16:9 — YouTube</option>
+  <option>9:16 — TikTok / Shorts</option>
+  <option>1:1 — Квадрат</option>
+ </select>
+
+ <button onclick="createProject()">Создать проект ✨</button>
+ <div id="result"></div>
+</section>
+
+<footer>MYVIDEO AI · YOUR CREATIVE STUDIO</footer>
+</main>
+
 <script>
-function generate() {
-  const prompt = document.getElementById("prompt").value.trim();
-  const status = document.getElementById("status");
-  if (!prompt) {
-    status.textContent = "Сначала опиши идею видео.";
-    return;
-  }
-  status.textContent =
-    "Проект создан! Следующий этап — подключение ИИ.";
+function createProject(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const result=document.getElementById('result');
+
+ if(!prompt){
+  alert('Сначала опиши своё видео!');
+  return;
+ }
+
+ const style=document.getElementById('style').value;
+ const duration=document.getElementById('duration').value;
+ const format=document.getElementById('format').value;
+
+ result.style.display='block';
+ result.innerHTML=
+ '<b>Проект создан!</b><br><br>'+
+ 'Описание: '+escapeHTML(prompt)+'<br>'+
+ 'Стиль: '+style+'<br>'+
+ 'Длительность: '+duration+' секунд<br>'+
+ 'Формат: '+format+
+ '<br><br>Проект подготовлен. Подключение видеогенератора — следующий этап.';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
 }
 </script>
 </body>
