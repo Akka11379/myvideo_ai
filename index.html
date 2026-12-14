@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyVideo AI</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#0b0b12;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:25px;
+}
+.container {
+  max-width:650px;
+  margin:60px auto;
+}
+h1 {font-size:36px}
+h1 span {color:#9c73ff}
+p {color:#aaa;line-height:1.6}
+.panel {
+  background:#171722;
+  border:1px solid #303044;
+  padding:22px;
+  border-radius:18px;
+}
+textarea {
+  width:100%;
+  height:130px;
+  padding:15px;
+  background:#0e0e18;
+  color:white;
+  border:1px solid #444;
+  border-radius:10px;
+  resize:vertical;
+}
+button {
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  background:#8155ee;
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-size:16px;
+}
+#status {margin-top:18px;color:#c5aaff}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>MyVideo <span>AI</span></h1>
+  <p>Твоя творческая студия искусственного интеллекта.</p>
+  <div class="panel">
+    <h2>Создать видео</h2>
+    <textarea id="prompt"
+      placeholder="Опиши идею своего видео..."></textarea>
+    <button onclick="generate()">Создать проект</button>
+    <div id="status"></div>
+  </div>
+</div>
+<script>
+function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+  if (!prompt) {
+    status.textContent = "Сначала опиши идею видео.";
+    return;
+  }
+  status.textContent =
+    "Проект создан! Следующий этап — подключение ИИ.";
+}
+</script>
+</body>
+</html>
