@@ -3,125 +3,200 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyVideo AI Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyVideo AI 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090911;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
+body{margin:0;background:#090911;color:white;font-family:Arial;padding:18px}
 main{max-width:650px;margin:25px auto}
-header{display:flex;justify-content:space-between;
- align-items:center;margin-bottom:35px}
+header{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold}
 .logo span{color:#a78bfa}
-.tag{color:#a78bfa;font-size:12px}
-h1{font-size:34px;margin-bottom:8px}
+.tag{color:#a78bfa;font-size:11px}
+h1{font-size:32px;margin-top:38px}
 p{color:#999;line-height:1.5}
-.panel{
- background:#171722;border:1px solid #303044;
- padding:20px;border-radius:18px;margin-top:20px
-}
+.panel{background:#171722;border:1px solid #303044;padding:20px;border-radius:18px;margin-top:20px}
 label{display:block;margin:18px 0 9px;color:#ccc}
-textarea,select{
- width:100%;padding:14px;border-radius:10px;
- background:#0c0c16;color:white;
- border:1px solid #39394c;font-size:15px
-}
-textarea{height:120px;resize:vertical}
-button{
- width:100%;padding:16px;margin-top:20px;
- border:0;border-radius:11px;
- background:linear-gradient(100deg,#7047df,#a477ff);
- color:white;font-size:16px;font-weight:bold
-}
-#result{
- display:none;margin-top:20px;padding:16px;
- background:#222033;border-radius:12px;
- line-height:1.6;overflow-wrap:anywhere
-}
-footer{text-align:center;color:#666;
- font-size:12px;margin-top:35px}
+textarea,select{width:100%;padding:14px;border-radius:10px;background:#0c0c16;color:white;border:1px solid #39394c;font-size:15px}
+textarea{height:120px}
+button{padding:14px;border:0;border-radius:10px;background:#8055ed;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.mainbtn{width:100%;margin-top:20px}
+.project{background:#222033;padding:14px;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}
+.project button{margin:8px 5px 0 0;font-size:12px;padding:9px}
+.secondary{background:#383448}
+.danger{background:#9c3d56}
+#preview{display:none}
+small{color:#aaa}
 </style>
 </head>
 <body>
 <main>
 <header>
  <div class="logo">MyVideo <span>AI</span></div>
- <div class="tag">CREATIVE STUDIO</div>
+ <div class="tag">STUDIO 3.0</div>
 </header>
 
-<h1>Создай своё видео</h1>
-<p>Опиши идею — подготовь проект для генерации видео.</p>
+<h1>Твоя видеостудия</h1>
+<p>Создавай и сохраняй свои творческие проекты.</p>
 
 <section class="panel">
- <h2>Новый проект</h2>
+<h2>Новый проект ✨</h2>
 
- <label>Описание видео</label>
- <textarea id="prompt"
- placeholder="Например: красивый футуристический город, летающие автомобили, кинематографичная камера..."></textarea>
+<label>Описание видео</label>
+<textarea id="prompt" placeholder="Опиши идею своего видео..."></textarea>
 
- <label>Стиль видео</label>
- <select id="style">
-  <option>Кинематографичный</option>
-  <option>Мультфильм</option>
-  <option>Анимация 3D</option>
-  <option>Реалистичный</option>
-  <option>Фантастика</option>
- </select>
+<label>Стиль</label>
+<select id="style">
+<option>Кинематографичный</option>
+<option>Мультфильм</option>
+<option>3D анимация</option>
+<option>Фантастика</option>
+<option>Реалистичный</option>
+</select>
 
- <label>Продолжительность</label>
- <select id="duration">
-  <option value="5">5 секунд</option>
-  <option value="10">10 секунд</option>
-  <option value="15">15 секунд</option>
-  <option value="30">30 секунд</option>
- </select>
+<label>Длительность</label>
+<select id="duration">
+<option>5 секунд</option>
+<option>10 секунд</option>
+<option>15 секунд</option>
+<option>30 секунд</option>
+</select>
 
- <label>Формат</label>
- <select id="format">
-  <option>16:9 — YouTube</option>
-  <option>9:16 — TikTok / Shorts</option>
-  <option>1:1 — Квадрат</option>
- </select>
+<label>Формат</label>
+<select id="format">
+<option>16:9 YouTube</option>
+<option>9:16 Shorts</option>
+<option>1:1 Квадрат</option>
+</select>
 
- <button onclick="createProject()">Создать проект ✨</button>
- <div id="result"></div>
+<button class="mainbtn" onclick="createProject()">Сохранить проект</button>
+<div id="message"></div>
 </section>
 
-<footer>MYVIDEO AI · YOUR CREATIVE STUDIO</footer>
+<section class="panel">
+<h2>Мои проекты</h2>
+<small id="count">0 проектов</small>
+<div id="history"></div>
+</section>
+
+<section class="panel" id="preview">
+<h2>Предпросмотр проекта</h2>
+<div id="details"></div>
+<button class="secondary" onclick="closePreview()">Закрыть</button>
+</section>
+
+<p style="text-align:center;margin-top:35px;font-size:12px">MYVIDEO AI · CREATIVE STUDIO</p>
 </main>
 
 <script>
-function createProject(){
- const prompt=document.getElementById('prompt').value.trim();
- const result=document.getElementById('result');
+const KEY="myvideo_projects";
 
- if(!prompt){
-  alert('Сначала опиши своё видео!');
-  return;
+function getProjects(){
+ try{return JSON.parse(localStorage.getItem(KEY))||[]}
+ catch(e){return []}
+}
+
+function createProject(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){alert("Напиши описание видео!");return}
+
+ const project={
+ id:Date.now(),
+ prompt:prompt,
+ style:document.getElementById("style").value,
+ duration:document.getElementById("duration").value,
+ format:document.getElementById("format").value,
+ date:new Date().toLocaleString("ru-RU")
+ };
+
+ const projects=getProjects();
+ projects.unshift(project);
+
+ try{
+ localStorage.setItem(KEY,JSON.stringify(projects));
+ }catch(e){
+ alert("Не удалось сохранить проект. Возможно, память браузера заполнена.");
+ return;
  }
 
- const style=document.getElementById('style').value;
- const duration=document.getElementById('duration').value;
- const format=document.getElementById('format').value;
+ document.getElementById("prompt").value="";
+ document.getElementById("message").textContent="Проект успешно сохранён!";
+ render();
+}
 
- result.style.display='block';
- result.innerHTML=
- '<b>Проект создан!</b><br><br>'+
- 'Описание: '+escapeHTML(prompt)+'<br>'+
- 'Стиль: '+style+'<br>'+
- 'Длительность: '+duration+' секунд<br>'+
- 'Формат: '+format+
- '<br><br>Проект подготовлен. Подключение видеогенератора — следующий этап.';
+function render(){
+ const projects=getProjects();
+ document.getElementById("count").textContent=
+ projects.length+" проектов";
+
+ const history=document.getElementById("history");
+ history.replaceChildren();
+
+ if(!projects.length){
+ history.textContent="Пока проектов нет.";
+ return;
+ }
+
+ projects.forEach(p=>{
+ const card=document.createElement("div");
+ card.className="project";
+
+ const title=document.createElement("b");
+ title.textContent=p.prompt.slice(0,65);
+ card.appendChild(title);
+
+ const info=document.createElement("p");
+ info.textContent=p.style+" · "+p.duration+" · "+p.format;
+ card.appendChild(info);
+
+ const date=document.createElement("small");
+ date.textContent=p.date;
+ card.appendChild(date);
+
+ const view=document.createElement("button");
+ view.textContent="Открыть";
+ view.onclick=()=>showProject(p.id);
+ card.appendChild(view);
+
+ const del=document.createElement("button");
+ del.textContent="Удалить";
+ del.className="danger";
+ del.onclick=()=>deleteProject(p.id);
+ card.appendChild(del);
+
+ history.appendChild(card);
+ });
 }
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- })[c]);
+
+function showProject(id){
+ const p=getProjects().find(x=>x.id===id);
+ if(!p)return;
+
+ const details=document.getElementById("details");
+ details.replaceChildren();
+
+ [p.prompt,p.style,p.duration,p.format,p.date].forEach(t=>{
+ const line=document.createElement("p");
+ line.textContent=t;
+ details.appendChild(line);
+ });
+
+ document.getElementById("preview").style.display="block";
+ document.getElementById("preview").scrollIntoView({behavior:"smooth"});
 }
+
+function closePreview(){
+ document.getElementById("preview").style.display="none";
+}
+
+function deleteProject(id){
+ if(!confirm("Удалить проект?"))return;
+ const projects=getProjects().filter(p=>p.id!==id);
+ localStorage.setItem(KEY,JSON.stringify(projects));
+ render();
+}
+
+render();
 </script>
 </body>
 </html>
